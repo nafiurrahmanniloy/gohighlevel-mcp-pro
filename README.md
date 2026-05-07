@@ -2,7 +2,7 @@
 
 **The most useful GoHighLevel MCP server in the market.**
 
-566 tools available, but **~90k tokens of context by default** instead of 350k. Lean mode loads only the agency-80% subset on startup; you opt in to the rest. This is the single difference that determines whether a 500+ tool MCP gets uninstalled in a week or stays in your config for years.
+**566 tools across 44 categories**, but **~90k tokens of context by default** instead of 350k. Lean mode loads only the agency-80% subset on startup; you opt in to the rest. This is the single difference that determines whether a 500+ tool MCP gets uninstalled in a week or stays in your config for years.
 
 Plus 15 bug fixes and 14 agency-grade composites that no other GHL MCP ships today — `find_all_duplicates`, `consolidate_tags`, `bulk_toggle_workflows`, `ghl_audit_workflows`, `ghl_speed_to_lead_audit`, `verify_webhook_signature` (Ed25519, future-proofed for July 2026), and 8 more.
 
@@ -12,10 +12,13 @@ cd gohighlevel-mcp-pro
 bash install.sh
 ```
 
-[![npm](https://img.shields.io/badge/node-%E2%89%A520-green)](https://nodejs.org)
-[![MCP](https://img.shields.io/badge/MCP-1.27-blue)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/tools-566-purple)](PATCHES.md)
+[![Categories](https://img.shields.io/badge/categories-44-blueviolet)](#whats-in-the-box)
+[![Default profile](https://img.shields.io/badge/default-181%20tools%20%2F%20~90k%20tokens-orange)](#pick-your-toolset)
+[![node](https://img.shields.io/badge/node-%E2%89%A520-green)](https://nodejs.org)
+[![MCP SDK](https://img.shields.io/badge/MCP-1.27-blue)](https://modelcontextprotocol.io)
 [![GHL API](https://img.shields.io/badge/GHL-V2-orange)](https://highlevel.stoplight.io)
-[![License: MIT](https://img.shields.io/badge/license-MIT-brightgreen)](LICENSE)
+[![License](https://img.shields.io/badge/license-Community-brightgreen)](LICENSE)
 
 [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/nafiurrahmanniloy/gohighlevel-mcp-pro) · [Deploy to Railway](https://railway.app/new/template) · [Deploy to Render](https://render.com/deploy)
 
@@ -94,29 +97,46 @@ Get your `GHL_API_KEY` from **Settings → Private Integrations** in any sub-acc
 
 ### Pick your toolset
 
-`GHL_TOOLSETS` controls which tools load. Default is `core` (~181 tools). Combine profiles or pick exact modules:
+`GHL_TOOLSETS` controls which tools load. Default is `core` (181 tools). Combine profiles or pick exact modules:
 
-| Profile | Tool count | Includes |
+| Profile | Tools | Includes |
 |---|---|---|
-| `core` (default) | ~181 | contact, conversation, calendar, opportunity, workflows, workflowBuilder, email, reporting, users, forms, location |
-| `marketing` | ~92 | blog, funnels, campaigns, links, socialMedia, media, templates, reputation |
-| `ecommerce` | ~69 | store, products, payments, invoices |
-| `agency` | ~50 | saas, snapshots, businesses, companies, marketplace, customMenus, agentStudio |
-| `voice` | ~46 | voiceAI, phone, phoneSystem |
-| `advanced` | ~150 | associations, customFieldsV2, objects, surveys, webhooks, triggers, emailISV, proposals, affiliates, courses, smartLists |
-| `all` | 566 | Everything (legacy mode) |
+| `core` (default) | **181** | contact, conversation, calendar, opportunity, workflows, workflowBuilder, email, reporting, users, forms, location |
+| `marketing` | 92 | blog, funnels, campaigns, links, socialMedia, media, templates, reputation |
+| `ecommerce` | 69 | store, products, payments, invoices |
+| `agency` | 49 | saas, snapshots, businesses, companies, marketplace, customMenus, agentStudio |
+| `voice` | 46 | voiceAI, phone, phoneSystem |
+| `advanced` | 129 | associations, customFieldsV2, objects, surveys, webhooks, triggers, emailISV, proposals, affiliates, courses, smartLists |
+| `all` | **566** | Everything (legacy mode, ~350k tokens of context) |
 
 Examples:
-- `GHL_TOOLSETS=core,voice` → core + voice AI (~227 tools)
-- `GHL_TOOLSETS=core,advanced` → core + webhook signature verification (~331 tools)
-- `GHL_TOOLSETS=contact,calendar` → just two specific modules (~80 tools)
-- `GHL_TOOLSETS=all` → load everything (~566 tools / ~350k tokens of context)
+- `GHL_TOOLSETS=core,voice` → core + voice AI (227 tools)
+- `GHL_TOOLSETS=core,advanced` → core + webhook signature verification + custom fields v2 (310 tools)
+- `GHL_TOOLSETS=contact,calendar` → just two specific modules (~75 tools)
+- `GHL_TOOLSETS=all` → load everything (566 tools / ~350k tokens)
 
 ---
 
 ## What's in the box
 
-566 tools across 40 categories (181 in default lean profile). Highlights:
+**566 tools across 44 categories** (181 in default lean profile).
+
+### Top categories by tool count
+
+| Category | Tools | Category | Tools |
+|---|---|---|---|
+| calendar | 39 | invoices | 17 |
+| contacts | 36 | workflows | 16 |
+| courses | 32 | affiliates | 16 |
+| locations | 27 | phone-system | 15 |
+| payments | 22 | analytics | 14 |
+| conversations | 20 | reputation | 14 |
+| phone-numbers | 20 | campaigns | 12 |
+| social-media | 19 | saas | 12 |
+| templates | 18 | products | 11 |
+| stores | 17 | + 25 more categories | … |
+
+### Killer tools by use case
 
 | Category | Killer tools |
 |---|---|
